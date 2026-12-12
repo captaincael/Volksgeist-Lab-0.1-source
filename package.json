@@ -1,0 +1,16 @@
+{
+  "name": "volksgeist-lab",
+  "productName": "Volksgeist Lab",
+  "version": "0.1.0",
+  "description": "Design tool for the Volksgeist society system: Origins, National Ideas, Spirits, Values and focus trees, exported as JSON",
+  "main": "main.js",
+  "author": "captaincael71",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  }
+}

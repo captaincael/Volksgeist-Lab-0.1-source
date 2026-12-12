@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Volksgeist Lab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><b>Volksgeist Lab</b><span id="docname">Untitled</span></div>
+  <div class="grp">
+    <button data-act="new" title="New project (Ctrl+N)">New</button>
+    <button data-act="open" title="Open project (Ctrl+O)">Open</button>
+    <button data-act="save" title="Save project (Ctrl+S)">Save</button>
+    <button data-act="export" title="Write volksgeist.json and icons into a folder you pick (Ctrl+E)">Export JSON</button>
+    <button data-act="exportgame" class="primary" title="Write volksgeist.json and icons straight into the game's Content/assets/data/volksgeist (Ctrl+Shift+E)">Export to Game</button>
+  </div>
+  <div class="grp treeonly" role="group" aria-label="Tool">
+    <button data-mode="select" class="on" title="Select and move focuses (V)">Select</button>
+    <button data-mode="prereq" title="Click a focus, then the focus that needs it (P)">Prerequisite</button>
+    <button data-mode="mutex" title="Click two focuses that exclude each other (M)">Exclusive</button>
+  </div>
+  <div class="grp treeonly">
+    <button data-act="add" title="Add a focus (N)">+ Focus</button>
+    <button data-act="dup" title="Duplicate selected (Ctrl+D)">Duplicate</button>
+    <button data-act="del" title="Delete selected (Del)">Delete</button>
+  </div>
+  <div class="grp">
+    <button data-act="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button data-act="redo" title="Redo (Ctrl+Y)">Redo</button>
+  </div>
+  <div class="grp treeonly">
+    <button data-act="zoomout" title="Zoom out (-)">−</button>
+    <span id="zoomlbl">100%</span>
+    <button data-act="zoomin" title="Zoom in (+)">+</button>
+    <button data-act="fit" title="Fit tree on screen (F)">Fit</button>
+  </div>
+  <div class="grp right">
+    <button data-act="help" title="Shortcuts and tips (F1)">?</button>
+  </div>
+</header>
+
+<aside id="left">
+  <section class="navsec">
+    <input id="navsearch" type="search" placeholder="Find anything…" aria-label="Find in the library">
+    <div id="nav" class="nav"></div>
+  </section>
+  <section class="icons">
+    <h2>Icons <small id="icount"></small></h2>
+    <div class="row"><button id="iconup">Upload images…</button><input id="iconfile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></div>
+    <p class="hint">Drag an icon onto a focus, or pick one on any sheet.</p>
+    <div id="ilist" class="ilist"></div>
+  </section>
+</aside>
+
+<main id="center">
+  <div id="crumb"></div>
+  <div id="sheet" tabindex="-1"></div>
+  <div id="view" tabindex="0" aria-label="Focus tree canvas" hidden>
+    <div id="stage"><svg id="links" xmlns="http://www.w3.org/2000/svg"></svg><div id="nodes"></div></div>
+    <div id="band" hidden></div>
+    <div id="modehint" hidden></div>
+    <div id="empty" hidden>
+      <h3>No focuses yet</h3>
+      <p>Press <kbd>N</kbd> or double-click to add a focus. Drag from the blue handle under a focus onto another to make it a prerequisite.</p>
+      <button data-act="add" class="primary">+ Add first focus</button>
+    </div>
+  </div>
+  <div id="map" hidden></div>
+  <div id="vgmap" hidden></div>
+</main>
+
+<aside id="right"><div id="insp"></div></aside>
+
+<footer id="problems">
+  <button id="probtoggle" aria-expanded="false"><span id="probsum">No problems</span></button>
+  <div id="problist" hidden></div>
+</footer>
+
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true"><div id="modalbody"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="catalog.js"></script>
+<script src="model.js"></script>
+<script src="seed.js"></script>
+<script src="blocks.js"></script>
+<script src="app.js"></script>
+<script src="vgmap.js"></script>
+</body>
+</html>
