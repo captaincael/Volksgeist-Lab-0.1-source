@@ -7,7 +7,9 @@
   "author": "captaincael71",
   "license": "MIT",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build-win": "electron-packager . \"Volksgeist Lab\" --platform=win32 --arch=x64 --icon=icon.ico --out=dist --overwrite --ignore=^/dist --ignore=^/test --ignore=^/node_modules --ignore=^/scripts --ignore=^/.idea --ignore=^/.gitignore --ignore=^/package-lock.json",
+    "release": "npm run build-win && node scripts/release.js"
   },
   "devDependencies": {
     "@electron/packager": "^18.3.6",
